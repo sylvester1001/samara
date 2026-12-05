@@ -13,6 +13,7 @@
     "windows": [
       {
         "title": "Samara",
+        "url": "/app",
         "hiddenTitle": true,
         "titleBarStyle": "Overlay",
         "trafficLightPosition": { "x": 16, "y": 18 },

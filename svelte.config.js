@@ -7,7 +7,9 @@ const config = {
 
 	kit: {
 		adapter: adapter({
-			fallback: 'index.html'
+			// index.html is the prerendered marketing page. Using that same
+			// name as the SPA fallback would overwrite it after prerender.
+			fallback: '404.html'
 		})
 	}
 };

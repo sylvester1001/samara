@@ -1,0 +1,7 @@
+# Editor is emitted as build/app.html (adapter-static, trailingSlash: never).
+/app     /app.html  200
+/app/    /app.html  200
+
+# The earlier simple launch page now lives at the site root.
+/launch     /  301
+/launch/    /  301
