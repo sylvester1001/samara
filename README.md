@@ -30,6 +30,22 @@
 
 ![Samara 界面截图](static/UI-screenshot.png)
 
+## 下载
+
+桌面安装包在 [GitHub Releases](https://github.com/sylvester1001/samara/releases/latest)。网页版在 [samara.pages.dev](https://samara.pages.dev)，编辑器在 [samara.pages.dev/app](https://samara.pages.dev/app)。
+
+### Unsigned builds（未签名构建）
+
+当前的 macOS 和 Windows 安装包没有代码签名。系统第一次打开时会拦截，可以这样放行：
+
+- **macOS**：在访达里右键应用并选择「打开」，或打开「系统设置 > 隐私与安全性」后选择仍要打开。如果仍然提示已损坏，在终端执行：
+
+  ```bash
+  xattr -cr /Applications/Samara.app
+  ```
+
+- **Windows**：SmartScreen 弹出时，点击「更多信息」，然后选择「仍要运行」。
+
 ## 快速开始
 
 ### 浏览器（仅 Web）
@@ -78,7 +94,7 @@ samara/
 │   │   ├── stores/          # 中央表格状态及撤销/重做历史
 │   │   ├── utils/           # LaTeX 处理、导入、导出工具
 │   │   └── types.ts         # 核心数据模型（Cell、TableData、样式等）
-│   └── routes/              # SvelteKit 路由（落地页 + 编辑器）
+│   └── routes/              # SvelteKit 路由（/ 落地页，/app 编辑器）
 ├── src-tauri/               # Tauri（Rust）桌面壳
 ├── static/                  # 静态资源（图标、截图）
 ├── svelte.config.js         # SvelteKit（adapter-static）配置

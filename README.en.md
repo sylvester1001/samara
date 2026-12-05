@@ -30,6 +30,22 @@ A visual academic table editor. Design tables visually, then export them to LaTe
 
 ![Samara UI screenshot](static/UI-screenshot.png)
 
+## Download
+
+Desktop installers are on [GitHub Releases](https://github.com/sylvester1001/samara/releases/latest). The website is [samara.pages.dev](https://samara.pages.dev), and the editor is at [samara.pages.dev/app](https://samara.pages.dev/app).
+
+### Unsigned builds
+
+The macOS and Windows installers are not code-signed. The operating system blocks the first launch. Allow it like this:
+
+- **macOS**: right-click the app and choose Open, or open System Settings > Privacy & Security and allow it from there. If it is still reported as damaged, run:
+
+  ```bash
+  xattr -cr /Applications/Samara.app
+  ```
+
+- **Windows**: when SmartScreen appears, choose More info > Run anyway.
+
 ## Quick start
 
 ### Browser (Web only)
@@ -78,7 +94,7 @@ samara/
 │   │   ├── stores/          # Central table state + undo/redo history
 │   │   ├── utils/           # LaTeX processing, import, export helpers
 │   │   └── types.ts         # Core data models (Cell, TableData, styles…)
-│   └── routes/              # SvelteKit routes (launch page + editor)
+│   └── routes/              # SvelteKit routes (/ landing page, /app editor)
 ├── src-tauri/               # Tauri (Rust) desktop shell
 ├── static/                  # Static assets (favicon, screenshot)
 ├── svelte.config.js         # SvelteKit (adapter-static) config
