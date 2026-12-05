@@ -1,21 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import {
-		Copy,
-		Check,
-		ExternalLink,
-		ShieldCheck,
-		ArrowRight
-	} from 'lucide-svelte';
+	import { ExternalLink, ArrowRight } from 'lucide-svelte';
 	import { renderLatex } from '$lib/utils/katex';
 	import 'katex/dist/katex.min.css';
 	import '$lib/styles/computer-modern.css';
 
 	type OSType = 'windows' | 'macos' | 'linux';
 	let detectedOS = $state<OSType>('windows');
-	let activeTerminalTab = $state<OSType>('windows');
-	let copied = $state(false);
-	let copyTimeout: ReturnType<typeof setTimeout>;
+
+	const latestReleaseUrl = 'https://github.com/sylvester1001/samara/releases/latest';
 
 	// Subtle, non-intrusive palette preset switcher for Specimen 01 & 02
 	type PaletteKey = 'klein' | 'sage' | 'ochre';
@@ -77,45 +70,18 @@
 		}
 	};
 
-	const terminalCommands: Record<OSType, string> = {
-		windows: 'irm https://samara.app/install.ps1 | iex',
-		macos: 'curl -fsSL https://samara.app/install.sh | sh',
-		linux: 'curl -fsSL https://samara.app/install.sh | sh'
-	};
-
-	const osLabels: Record<OSType, { name: string; ext: string }> = {
-		windows: { name: 'Windows', ext: '.msi / x64' },
-		macos: { name: 'macOS', ext: '.dmg / Universal' },
-		linux: { name: 'Linux', ext: '.AppImage' }
-	};
-
 	onMount(() => {
 		if (typeof navigator !== 'undefined') {
 			const ua = navigator.userAgent.toLowerCase();
 			if (ua.includes('mac')) {
 				detectedOS = 'macos';
-				activeTerminalTab = 'macos';
 			} else if (ua.includes('linux')) {
 				detectedOS = 'linux';
-				activeTerminalTab = 'linux';
 			} else {
 				detectedOS = 'windows';
-				activeTerminalTab = 'windows';
 			}
 		}
 	});
-
-	function handleCopyCommand() {
-		const cmd = terminalCommands[activeTerminalTab];
-		if (navigator.clipboard) {
-			navigator.clipboard.writeText(cmd);
-			copied = true;
-			clearTimeout(copyTimeout);
-			copyTimeout = setTimeout(() => {
-				copied = false;
-			}, 2000);
-		}
-	}
 
 	function handleCopyTexDemo() {
 		const p = palettes[activePalette];
@@ -304,7 +270,7 @@ ViT-Large / 14 & $\\mathcal{O}(N\\log N)$ & \\textit{83.12\\%} & 64.95\\% & $0.5
 						<!-- 主下载按钮组 -->
 						<div class="btn-row">
 							<a
-								href="https://github.com/sylvester1001/samara/releases"
+								href={latestReleaseUrl}
 								target="_blank"
 								rel="noreferrer"
 								class="primary-download-btn"
@@ -327,63 +293,6 @@ ViT-Large / 14 & $\\mathcal{O}(N\\log N)$ & \\textit{83.12\\%} & 64.95\\% & $0.5
 							</a>
 						</div>
 
-						<!-- 终端安装命令行盒 -->
-						<div class="terminal-deck">
-							<div class="terminal-header-meta">
-								<span>// INSTALL VIA TERMINAL</span>
-								<span>{osLabels[activeTerminalTab].ext}</span>
-							</div>
-
-							<div class="terminal-box">
-								<div class="terminal-tabs">
-									<button
-										type="button"
-										class="term-tab {activeTerminalTab === 'macos' ? 'active' : ''}"
-										onclick={() => (activeTerminalTab = 'macos')}
-									>
-										macOS
-									</button>
-									<button
-										type="button"
-										class="term-tab border-l {activeTerminalTab === 'linux' ? 'active' : ''}"
-										onclick={() => (activeTerminalTab = 'linux')}
-									>
-										Linux
-									</button>
-									<button
-										type="button"
-										class="term-tab border-l {activeTerminalTab === 'windows' ? 'active' : ''}"
-										onclick={() => (activeTerminalTab = 'windows')}
-									>
-										Windows
-									</button>
-								</div>
-
-								<div class="terminal-body">
-									<code class="terminal-code">
-										{terminalCommands[activeTerminalTab]}
-									</code>
-									<button
-										type="button"
-										class="copy-btn"
-										onclick={handleCopyCommand}
-										title="Copy Command"
-										aria-label="Copy Command"
-									>
-										{#if copied}
-											<Check class="size-3.5 stroke-[2.5]" />
-										{:else}
-											<Copy class="size-3.5 stroke-[2.2]" />
-										{/if}
-									</button>
-								</div>
-							</div>
-
-							<div class="terminal-footer-meta">
-								<ShieldCheck class="size-3 opacity-60" />
-								<span>SHA-256 VERIFIED // ZERO TELEMETRY // 100% LOCAL</span>
-							</div>
-						</div>
 					</div>
 				</div>
 
@@ -1074,7 +983,7 @@ ViT-Large / 14 &amp; $\mathcal&#123;O&#125;(N\log N)$ &amp; \textit&#123;83.12\%
 							<p class="plat-desc">Universal native binary for Apple Silicon (M1–M4) and Intel Macs. macOS 12.0+.</p>
 						</div>
 						<a
-							href="https://github.com/sylvester1001/samara/releases"
+							href={latestReleaseUrl}
 							target="_blank"
 							rel="noreferrer"
 							class="platform-download-btn"
@@ -1098,7 +1007,7 @@ ViT-Large / 14 &amp; $\mathcal&#123;O&#125;(N\log N)$ &amp; \textit&#123;83.12\%
 							<p class="plat-desc">Lightweight native workstation installer for Windows 10 &amp; 11. Instant cold start.</p>
 						</div>
 						<a
-							href="https://github.com/sylvester1001/samara/releases"
+							href={latestReleaseUrl}
 							target="_blank"
 							rel="noreferrer"
 							class="platform-download-btn"
@@ -1119,10 +1028,10 @@ ViT-Large / 14 &amp; $\mathcal&#123;O&#125;(N\log N)$ &amp; \textit&#123;83.12\%
 								{@render linuxIcon('size-7')}
 							</div>
 							<h3 class="platform-name">Linux</h3>
-							<p class="plat-desc">Portable AppImage &amp; CLI installer for Ubuntu, Arch, Fedora, and Debian distributions.</p>
+							<p class="plat-desc">Portable AppImage and .deb packages for Ubuntu, Debian, Fedora, and Arch.</p>
 						</div>
 						<a
-							href="https://github.com/sylvester1001/samara/releases"
+							href={latestReleaseUrl}
 							target="_blank"
 							rel="noreferrer"
 							class="platform-download-btn"
@@ -1655,96 +1564,6 @@ ViT-Large / 14 &amp; $\mathcal&#123;O&#125;(N\log N)$ &amp; \textit&#123;83.12\%
 
 	.secondary-web-btn:hover {
 		background: rgba(255, 255, 255, 0.16);
-	}
-
-	.terminal-deck {
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-		width: 100%;
-	}
-
-	.terminal-header-meta,
-	.terminal-footer-meta {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		font-family: 'JetBrains Mono', monospace;
-		font-size: 0.62rem;
-		letter-spacing: 0.15em;
-		color: rgba(255, 255, 255, 0.55);
-		text-transform: uppercase;
-	}
-
-	.terminal-box {
-		border: 1px solid rgba(255, 255, 255, 0.25);
-		background: rgba(0, 0, 0, 0.35);
-		backdrop-filter: blur(8px);
-		display: flex;
-		flex-direction: column;
-	}
-
-	.terminal-tabs {
-		display: flex;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-		background: rgba(255, 255, 255, 0.05);
-	}
-
-	.term-tab {
-		flex: 1;
-		padding: 0.4rem 0.6rem;
-		background: transparent;
-		border: none;
-		color: rgba(255, 255, 255, 0.7);
-		font-family: 'JetBrains Mono', monospace;
-		font-size: 0.65rem;
-		text-transform: uppercase;
-		cursor: pointer;
-		transition: background 0.15s, color 0.15s;
-	}
-
-	.term-tab.border-l {
-		border-left: 1px solid rgba(255, 255, 255, 0.18);
-	}
-
-	.term-tab.active {
-		background: #ffffff;
-		color: #0202f1;
-		font-weight: 700;
-	}
-
-	.terminal-body {
-		padding: 0.65rem 0.8rem;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-	}
-
-	.terminal-code {
-		font-family: 'JetBrains Mono', monospace;
-		font-size: 0.75rem;
-		color: #ffffff;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.copy-btn {
-		background: rgba(255, 255, 255, 0.12);
-		border: none;
-		color: #ffffff;
-		padding: 0.35rem 0.45rem;
-		cursor: pointer;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		transition: background 0.15s, color 0.15s;
-	}
-
-	.copy-btn:hover {
-		background: #ffffff;
-		color: #0202f1;
 	}
 
 	/* HERO RIGHT (战术展台与真实截图) */
