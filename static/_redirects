@@ -1,6 +1,8 @@
 # Editor is emitted as build/app.html (adapter-static, trailingSlash: never).
+# /app/ must redirect, not rewrite: a trailing slash makes SvelteKit's relative
+# base resolve under /app and the assets 404.
+/app/    /app       301
 /app     /app.html  200
-/app/    /app.html  200
 
 # The earlier simple launch page now lives at the site root.
 /launch     /  301
