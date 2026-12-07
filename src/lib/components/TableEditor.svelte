@@ -150,10 +150,9 @@
 	const MIN_EDITOR_COL_PX = 56;
 	const EDITOR_CELL_PAD_PX = 22;
 	let contextCell = $state<{ row: number; col: number } | null>(null);
-	let gridWrapWidth = $state(0);
 
-	function getCellContentWidthPx(value: string) {
-		if (!value) return MIN_EDITOR_COL_PX;
+	function measureContentWidthPx(value: string) {
+		if (!value) return 0;
 		const lines = value.split(/\r?\n/);
 		let maxLinePx = 0;
 		for (const line of lines) {
@@ -163,30 +162,44 @@
 			}
 			if (px > maxLinePx) maxLinePx = px;
 		}
-		return Math.max(MIN_EDITOR_COL_PX, Math.ceil(maxLinePx + EDITOR_CELL_PAD_PX));
+		if (maxLinePx <= 0) return 0;
+		return Math.ceil(maxLinePx + EDITOR_CELL_PAD_PX);
 	}
 
-	const columnContentWidthsPx = $derived.by(() => {
+	// Editor columns stay at content width. Leftover pane space stays empty.
+	// A merged cell widens its columns only by the amount its text exceeds their sum.
+	const columnPixelWidths = $derived.by(() => {
 		void contentRev;
 		void layoutRev;
 		return untrack(() => {
 			const columns = rows[0]?.length || 0;
 			const widths = Array<number>(columns).fill(MIN_EDITOR_COL_PX);
 			const scanLimit = Math.min(rows.length, 250);
+			const spans: { start: number; span: number; needed: number }[] = [];
 			for (let r = 0; r < scanLimit; r++) {
 				const row = rows[r] ?? [];
 				for (let c = 0; c < columns; c++) {
 					const cell = row[c];
 					if (!cell || cell.isMerged) continue;
-					const content = cell.content ?? '';
-					const widthPx = getCellContentWidthPx(content);
-					const colspan = Math.max(1, cell.colspan ?? 1);
-					const perColumn = Math.ceil(widthPx / colspan);
-					for (let span = 0; span < colspan && c + span < columns; span++) {
-						if (perColumn > widths[c + span]) {
-							widths[c + span] = perColumn;
-						}
+					const span = Math.max(1, Math.min(cell.colspan ?? 1, columns - c));
+					const needed = measureContentWidthPx(cell.content ?? '');
+					if (span === 1) {
+						if (needed > widths[c]) widths[c] = needed;
+					} else if (needed > 0) {
+						spans.push({ start: c, span, needed });
 					}
+				}
+			}
+			for (const { start, span, needed } of spans) {
+				let sum = 0;
+				for (let s = 0; s < span; s++) sum += widths[start + s];
+				if (needed <= sum) continue;
+				const excess = needed - sum;
+				const add = Math.floor(excess / span);
+				let rem = excess - add * span;
+				for (let s = 0; s < span; s++) {
+					widths[start + s] += add + (rem > 0 ? 1 : 0);
+					if (rem > 0) rem--;
 				}
 			}
 			return widths;
@@ -198,17 +211,6 @@
 		return digits * 8 + 16;
 	});
 	const rowGutterWidth = $derived(`${rowGutterWidthPx}px`);
-
-	const columnPixelWidths = $derived.by(() => {
-		const base = columnContentWidthsPx;
-		if (base.length === 0) return [] as number[];
-		const contentSum = base.reduce((acc, w) => acc + w, 0);
-		const availDataW = Math.max(0, gridWrapWidth - rowGutterWidthPx);
-		if (availDataW > contentSum && contentSum > 0) {
-			return base.map((w) => Math.max(MIN_EDITOR_COL_PX, Math.floor((w / contentSum) * availDataW)));
-		}
-		return base;
-	});
 
 	const totalTableWidthPx = $derived.by(() => {
 		const dataSum = columnPixelWidths.reduce((acc, w) => acc + w, 0);
@@ -946,7 +948,7 @@
 		<div class="p-4 w-full">
 			<ContextMenu.Root>
 				<ContextMenu.Trigger class="block w-full select-none" oncontextmenu={handleContextMenu}>
-					<div class="relative w-full select-none" bind:this={gridWrap} bind:clientWidth={gridWrapWidth}>
+					<div class="relative w-full select-none" bind:this={gridWrap}>
 					<table bind:this={tableElement} class="border-collapse table-fixed select-none" style="width: {totalTableWidthPx}px;">
 						<colgroup>
 							<col style="width: {rowGutterWidthPx}px;" />
