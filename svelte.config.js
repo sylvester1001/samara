@@ -6,11 +6,16 @@ const config = {
 	preprocess: vitePreprocess(),
 
 	kit: {
-		adapter: adapter({
-			// index.html is the prerendered marketing page. Using that same
-			// name as the SPA fallback would overwrite it after prerender.
-			fallback: '404.html'
-		})
+		adapter: adapter(),
+		paths: {
+			// 404.html is reused for unknown URLs of any depth. Relative asset
+			// paths would resolve under that URL and miss /_app.
+			relative: false
+		},
+		prerender: {
+			// /404 is not linked from the site. List it so build/404.html is emitted.
+			entries: ['*', '/404']
+		}
 	}
 };
 
