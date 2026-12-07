@@ -190,25 +190,5 @@ export const zhCN: TranslationSchema = {
 		copyDocSuccessDesc: '完整文档代码已复制',
 		copyFailed: '复制失败',
 		copyFailedDesc: '请检查剪贴板权限或使用下载导出'
-	},
-	launch: {
-		title: 'Samara - 学术表格编辑器',
-		description: '面向学术写作的现代表格编辑器，输出接近 LaTeX 品质的表格。',
-		heroTitleBefore: '学术表格，',
-		heroTitleEmphasis: '化繁为简',
-		heroDescription: '用直观编辑器设计可发表的表格，导出 LaTeX、PNG 或 SVG，像素级精确。',
-		openEditor: '打开编辑器',
-		getDesktop: '获取桌面版',
-		featuresTitle: '为学术出版而设计',
-		featuresSubtitle: '研究者真正需要的专业制表工具。',
-		feature1Title: '专业样式',
-		feature1Desc: '选用学术预设，或逐项定制表格的每一个细节。',
-		feature2Title: '直观编辑',
-		feature2Desc: '合并单元格、调整间距、格式化内容，拖放即可完成。',
-		feature3Title: '多种导出',
-		feature3Desc: '即时生成 LaTeX 代码、高分辨率图片或矢量图形。',
-		ctaTitle: '准备好做下一张表了吗？',
-		ctaDescription: '在浏览器中开始编辑，或下载桌面应用。',
-		footer: 'Samara © 2025'
 	}
 };

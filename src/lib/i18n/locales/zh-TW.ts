@@ -190,25 +190,5 @@ export const zhTW: TranslationSchema = {
 		copyDocSuccessDesc: '完整文件代碼已複製',
 		copyFailed: '複製失敗',
 		copyFailedDesc: '請檢查剪貼簿權限或使用下載匯出'
-	},
-	launch: {
-		title: 'Samara - 學術表格編輯器',
-		description: '面向學術寫作的現代表格編輯器，輸出接近 LaTeX 品質的表格。',
-		heroTitleBefore: '學術表格，',
-		heroTitleEmphasis: '化繁為簡',
-		heroDescription: '用直觀編輯器設計可發表的表格，匯出 LaTeX、PNG 或 SVG，像素級精確。',
-		openEditor: '開啟編輯器',
-		getDesktop: '取得桌面版',
-		featuresTitle: '為學術出版而設計',
-		featuresSubtitle: '研究者真正需要的專業製表工具。',
-		feature1Title: '專業樣式',
-		feature1Desc: '選用學術預設，或逐項自訂表格的每一個細節。',
-		feature2Title: '直觀編輯',
-		feature2Desc: '合併儲存格、調整間距、格式化內容，拖放即可完成。',
-		feature3Title: '多種匯出',
-		feature3Desc: '即時產生 LaTeX 程式碼、高解析度圖片或向量圖形。',
-		ctaTitle: '準備好做下一張表了嗎？',
-		ctaDescription: '在瀏覽器中開始編輯，或下載桌面應用程式。',
-		footer: 'Samara © 2025'
 	}
 };

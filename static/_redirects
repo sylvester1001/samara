@@ -4,6 +4,5 @@
 /app/    /app       301
 /app     /app.html  200
 
-# The earlier simple launch page now lives at the site root.
-/launch     /  301
-/launch/    /  301
+# Do not add a catch-all rewrite. Cloudflare Pages serves build/404.html with
+# status 404 for any path that is not an asset and does not match a rule above.

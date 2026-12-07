@@ -188,28 +188,6 @@ export const en = {
 		copyDocSuccessDesc: 'Full LaTeX document copied',
 		copyFailed: 'Copy failed',
 		copyFailedDesc: 'Please check clipboard permissions or download the file'
-	},
-	launch: {
-		title: 'Samara - Academic table editor',
-		description:
-			'A modern table editor for academic work. Create beautiful tables with LaTeX-quality output.',
-		heroTitleBefore: 'Academic Tables, ',
-		heroTitleEmphasis: 'Simplified',
-		heroDescription:
-			'Design publication-ready tables with an intuitive editor. Export to LaTeX, PNG, or SVG with pixel-perfect precision.',
-		openEditor: 'Open Editor',
-		getDesktop: 'Get Desktop App',
-		featuresTitle: 'Designed for academic publishing',
-		featuresSubtitle: 'Professional table creation with the tools researchers actually need.',
-		feature1Title: 'Professional styling',
-		feature1Desc: 'Choose from academic presets or customize every detail of your table design.',
-		feature2Title: 'Intuitive editing',
-		feature2Desc: 'Merge cells, adjust spacing, and format content with simple drag-and-drop.',
-		feature3Title: 'Multiple export formats',
-		feature3Desc: 'Generate LaTeX code, high-resolution images, or vector graphics instantly.',
-		ctaTitle: 'Ready to create your next table?',
-		ctaDescription: 'Start editing in your browser or download the desktop application.',
-		footer: 'Samara © 2025'
 	}
 };
 
